@@ -1,0 +1,8 @@
+{
+  "name": "Copy of IMJA Portal",
+  "description": "Plataforma digital do Ministério dos Justos Aperfeiçoados (IMJA) com integração de IA, feed social e recursos da comunidade.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
