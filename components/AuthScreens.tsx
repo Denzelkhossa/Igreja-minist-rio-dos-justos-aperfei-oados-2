@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile } from 'firebase/auth';
 import { auth, db } from '../services/firebase';
@@ -29,7 +30,8 @@ const AuthScreens: React.FC<AuthScreensProps> = ({ onLoginSuccess }) => {
       if (isLogin) {
         await signInWithEmailAndPassword(auth, email, password);
       } else {
-        if (role === 'leader' && leaderCode !== 'IMJA2030') {
+        // Validação aprimorada: remove espaços e normaliza para maiúsculo
+        if (role === 'leader' && leaderCode.trim().toUpperCase() !== 'IMJA2030') {
           throw new Error("Código de líder inválido.");
         }
 

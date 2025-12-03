@@ -76,3 +76,12 @@ export interface FollowRelation {
   followingId: string;
   createdAt: any;
 }
+
+export interface Cell {
+  id: string;
+  name: string;
+  description: string;
+  locationLink: string;
+  leaderName: string;
+  createdAt: any;
+}

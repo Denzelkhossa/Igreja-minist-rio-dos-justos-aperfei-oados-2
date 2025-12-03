@@ -264,7 +264,8 @@ function App() {
                   <p className="opacity-90">Ministério dos Justos Aperfeiçoados</p>
               </div>
 
-              <MapAssistant />
+              {/* Pass userData to MapAssistant so leaders can register cells */}
+              <MapAssistant currentUser={userData || undefined} />
 
               <div className="bg-[#262626] border border-[#363636] rounded-xl p-6">
                   <h3 className="text-xl font-bold mb-4">Sobre Nós</h3>

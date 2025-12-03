@@ -18,7 +18,45 @@ import {
 } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from './firebase';
-import { User, FriendRequest, Story, Post, Conversation, ChatMessage } from '../types';
+import { User, FriendRequest, Story, Post, Conversation, ChatMessage, Cell } from '../types';
+
+// --- CELLS (CÉLULAS) ---
+
+export const registerCell = async (
+  leaderUser: User,
+  name: string,
+  description: string,
+  locationLink: string
+) => {
+  try {
+    await addDoc(collection(db, 'cells'), {
+      leaderId: leaderUser.uid,
+      leaderName: leaderUser.name,
+      name,
+      description,
+      locationLink,
+      createdAt: serverTimestamp()
+    });
+    return { success: true };
+  } catch (error) {
+    console.error("Error registering cell:", error);
+    return { success: false, error };
+  }
+};
+
+export const getCells = async (): Promise<Cell[]> => {
+  try {
+    const q = query(collection(db, 'cells'), orderBy('createdAt', 'desc'));
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    })) as Cell[];
+  } catch (error) {
+    console.error("Error fetching cells:", error);
+    return [];
+  }
+};
 
 // --- POSTS & MEDIA ---
 

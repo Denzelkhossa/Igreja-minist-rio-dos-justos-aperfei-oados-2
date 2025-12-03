@@ -6,11 +6,12 @@ const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 /**
  * Chat with Gemini (AI Assistant)
- * Uses gemini-3-pro-preview for advanced reasoning and church context.
+ * CHANGED: Switched to gemini-2.5-flash for Free Tier optimization.
  */
 export const chatWithGemini = async (message: string): Promise<string> => {
   try {
-    const model = 'gemini-3-pro-preview';
+    // Usando Flash para garantir gratuidade/baixo custo
+    const model = 'gemini-2.5-flash'; 
     const response = await ai.models.generateContent({
       model,
       contents: message,
@@ -55,7 +56,7 @@ export const generateSpeech = async (text: string): Promise<string | null> => {
 
 /**
  * Maps Grounding
- * Uses gemini-2.5-flash with googleMaps tool to find locations.
+ * Uses gemini-2.5-flash with googleMaps tool.
  */
 export const askWithMaps = async (query: string, userLocation?: { lat: number, lng: number }): Promise<GeminiResponse> => {
   try {
@@ -92,10 +93,6 @@ export const askWithMaps = async (query: string, userLocation?: { lat: number, l
             if (chunk.web?.uri && chunk.web?.title) {
                 links.push({ title: chunk.web.title, uri: chunk.web.uri });
             }
-            // Check specifically for maps chunks if the structure differs, 
-            // but standard grounding usually returns sources. 
-            // Adjusting based on documentation:
-            // groundingChunks.maps.uri might be available
              if (chunk.maps?.uri && chunk.maps?.title) {
                 links.push({ title: chunk.maps.title, uri: chunk.maps.uri });
             }
@@ -106,7 +103,7 @@ export const askWithMaps = async (query: string, userLocation?: { lat: number, l
 
   } catch (error) {
     console.error("Gemini Maps Error:", error);
-    return { text: "Erro ao consultar o mapa." };
+    return { text: "Erro ao consultar o mapa. Tente ser mais específico." };
   }
 };
 
